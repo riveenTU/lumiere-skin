@@ -164,7 +164,7 @@ Shared UI: `Container`, `Button` (solid + outline variants, arrow icon), `Eyebro
 - "As seen in" strip removed.
 - Frames 1440 / 375. No H4. IvyMode Light except H3 (Regular). No letter spacing.
 - Heading font: Cormorant Garamond (free, Fontsource) as a stand-in for IvyMode. Note the swap in the README.
-- Still open: page side padding / content width.
+- Content width 1280px max, centred. Side padding 16px mobile / 40px tablet (own choice) / 80px desktop, in `ui/Container`. See `docs/decisions.md`.
 
 ## Design references for Claude Code
 Exports live in `design/` (full pages + one crop per section, desktop and mobile). Point Claude at the matching crop with `@design/...` when planning each section.
