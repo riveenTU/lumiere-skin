@@ -24,7 +24,24 @@ Choices that the Figma file (Velvety UI kit, desktop 1440px / mobile 375px) does
 - **Why:** the page outline that screen readers use stays clean (one `h1`, then an `h2` per section) while each heading still looks exactly as designed. For example, the Perks titles look like H5 but sit in the outline as `h3`.
 - **Status:** done, in `ui/Eyebrow` and `ui/SectionHeading`.
 
+### Navbar at tablet width (768–1023px): menu button, not full links
+- **Decision:** the full link row starts at 1024px (`lg`). Below that, tablets get the mobile pattern: Shop, Cart (0) and the round menu button.
+- **Why:** at 768px the content area is 688px (40px padding). The logo, five links and their 48px gaps need about 667px, so they would touch the logo, and a longer label or a real cart count ("Cart (12)") would overflow. 1024px is also where the Container switches to 80px padding, so the page has two layout modes, not three.
+- **Status:** done, in `layout/Navbar`.
+
+### Navbar links and spacing
+- **Decision:**
+  - The template's "Pages" dropdown is replaced by section links: Shop, About, Reviews.
+  - The gap between the two link groups is 164px (165px in Figma, rounded to the 4px grid). It can shrink to 48px instead of overflowing on smaller desktops.
+  - Links get an underline on hover (Figma doesn't define one) and a light focus ring, so the ring shows on the dark hero photo.
+  - Login and Cart are placeholder anchors: this one-page concept site has no account or cart pages.
+- **Status:** done, in `layout/Navbar` and `data/nav.js`.
+
 ## Open
+
+### Menu button tap target
+- **Observation:** the mobile menu button is 32×32px, as in Figma. That passes WCAG 2.2 AA (24px minimum) but is below the 44px recommended for touch.
+- **To decide:** in the quality pass (session 11), whether to enlarge the clickable area with padding and keep the visible circle at 32px.
 
 ### Hero button size on mobile
 - **Observation:** the desktop hero "Shop now" is the large button (72px tall, 22px text). In the mobile design it looks about 52px tall.
